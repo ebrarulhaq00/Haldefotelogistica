@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HaldeFote Logística</title>
+<meta name="claude:search" content="Bilingual English and Portuguese website for a container logistics company in Luanda, Angola. Visitors browse services, book 20ft or 40ft containers through an online form with a live container summary, and contact the team by WhatsApp, phone or form. Blue and orange port-themed design with an illustrated quay, crane, vessel and truck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  serious, commercial, trustworthy: an operator's site, not a startup's
+   IDEA   the stencilled side of a shipping container: corrugated blue steel, orange markings, a CSC plate of facts
+   PICTURE an illustrated Luanda quay at dusk: gantry crane, feeder vessel stacked with blue/orange boxes, a truck leaving with a 40ft
+   COLOUR  logo blue #0b4ea2 dominant in full-bleed bands, orange #f47a1f for every action, white ground, ink #0d1b2e
+   TYPE    Barlow Condensed 800 (stencil/container lettering) + Barlow
+   LAYOUT  laptop: hero band with copy over the left of a full-width scene; phone: title, buttons, scene, then cards stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1220);--ink:light-dark(#0d1b2e,#e8eef7);--mute:light-dark(#4a5a70,#9fb0c6);
+--surf:light-dark(#f1f5fb,#111c2e);--line:light-dark(#d6dfeb,#22324a);
+--blue:#0b4ea2;--blue2:light-dark(#0b4ea2,#3b82e0);--deep:#072f63;--or:#f47a1f;--or2:#d9600a;--wa:#1faa53}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(32px,3.6vw,46px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:6px;font:700 17px/1 Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn.or{background:var(--or);color:#1a0d02}.btn.or:hover{background:#ff8b33}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--deep)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo span{display:grid;gap:3px}
+.logo b{display:block;font:700 21px/1 Barlow,sans-serif;letter-spacing:-.01em}
+.logo small{display:block;font:500 13px/1 Barlow,sans-serif;color:#9fc0ea;letter-spacing:.04em}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600;color:#d7e4f7;white-space:nowrap}
+nav.main a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.main a[aria-current=page]{color:#fff;box-shadow:inset 0 -3px 0 var(--or)}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#d7e4f7;font:700 14px/1 Barlow,sans-serif;padding:0 12px;min-height:40px;min-width:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.hd .btn{min-height:44px;padding:0 18px;font-size:16px}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;flex:none}
+@media(max-width:1060px){.hd .bk{display:none}}
+@media(max-width:860px){
+nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;padding:8px max(5vw,16px) 18px;border-top:1px solid rgba(255,255,255,.1)}
+nav.main.open{display:flex}nav.main a{padding:14px 8px;font-size:18px}
+.burger{display:block}.lang{margin-left:auto}}
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--deep) 0%,var(--blue) 70%);color:#fff;overflow:hidden;padding:0}
+.hero .copy{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) 0}
+.hero .copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px;align-items:center}
+.hero .copy>div:first-child{max-width:640px}
+.qb{background:#fff;color:#0d1b2e;border-radius:10px;padding:24px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(3,20,50,.35)}
+.qb h3{font-size:26px}.qb .seg span{min-height:42px;padding:0 12px;background:#fff;color:#0d1b2e;border-color:#d6dfeb}
+.qb .seg input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qb input{background:#fff;color:#0d1b2e;border-color:#d6dfeb}
+.qb .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.qb .btn{width:100%}.qb small{color:#4a5a70;font-size:13px}
+@media(max-width:999px){.hero .copy{grid-template-columns:minmax(0,1fr)}.qb{display:none}}
+.hero .sub{font:700 clamp(18px,2vw,22px)/1.3 "Barlow Condensed",sans-serif;color:#ffb27a;margin:16px 0 14px;letter-spacing:.02em}
+.hero p.lead{font-size:18px;color:#dbe7f8;max-width:56ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.scene{display:block;width:100%;height:clamp(300px,46vw,380px);margin-top:12px}
+@media(min-width:1000px){.scene{height:auto;aspect-ratio:1600/540;margin-top:-28px}}
+.clouds{animation:clouds 120s ease-in-out infinite alternate}@keyframes clouds{to{transform:translateX(-260px)}}
+.waves{animation:waves 7s ease-in-out infinite alternate}@keyframes waves{to{transform:translateX(-28px)}}
+.blink{animation:blink 1.6s steps(1) infinite}@keyframes blink{50%{opacity:.15}}
+.gulls{animation:gulls 38s linear infinite}@keyframes gulls{to{transform:translateX(-2100px)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.35)}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+@media(max-width:600px){.hero .ctas .btn{flex:1 1 100%}}
+.facts{background:var(--or);color:#1a0d02}
+.facts ul{list-style:none;margin:0 auto;max-width:1240px;padding:16px max(5vw,16px);display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 24px;font-weight:700;font-size:15px}
+.facts li span{white-space:nowrap}
+@media(max-width:1060px){.facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li span{white-space:normal}}
+@media(max-width:520px){.facts ul{grid-template-columns:minmax(0,1fr)}}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:20px;height:20px;flex:none}
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.sh p{color:var(--mute);max-width:52ch;font-size:17px}
+/* service cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.card{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card .ic{width:52px;height:52px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff}
+.card .ic svg{width:28px;height:28px}
+.card p{color:var(--mute)}
+.card a.more{margin-top:auto;padding-top:8px;font-weight:700;color:var(--blue2);text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.card::after{content:"";position:absolute;inset:0 0 auto auto;width:64px;height:64px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--blue2) 10%,transparent) 0 4px,transparent 4px 9px)}
+/* why */
+.why{background:var(--deep);color:#fff}
+.whyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.whyg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.whyg li{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px;font-size:18px;font-weight:600}
+.whyg li svg{flex:none;width:28px;height:28px;color:var(--or)}
+.why p{color:#c9d8ee;font-size:17px;margin-top:14px}
+.plate{margin-top:28px;border:2px solid rgba(255,255,255,.25);border-radius:6px;padding:16px 18px;font:600 15px/1.6 Barlow,sans-serif;color:#dbe7f8;max-width:440px}
+.plate b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.plate dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0}.plate dt{color:#9fb6d6}.plate dd{margin:0}
+@media(max-width:820px){.whyg{grid-template-columns:minmax(0,1fr)}}
+/* trakio */
+.trak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.track{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:22px}
+.track ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.track li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding-bottom:16px;position:relative}
+.track li::before{content:"";position:absolute;left:13px;top:22px;bottom:0;width:2px;background:var(--line)}
+.track li:last-child::before{display:none}
+.track i{width:16px;height:16px;border-radius:50%;margin:4px 0 0 6px;background:var(--line);position:relative;z-index:1}
+.track li.done i{background:var(--blue2)}.track li.now i{background:var(--or);box-shadow:0 0 0 5px color-mix(in srgb,var(--or) 25%,transparent)}
+.track small{color:var(--mute);white-space:nowrap}
+.track .ref{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.track .ref span:last-child{color:var(--mute);font-weight:500}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.trak{grid-template-columns:minmax(0,1fr)}}
+/* cta */
+.cta{background:var(--or);color:#1a0d02}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta .btn.blue{min-height:58px;font-size:18px}
+/* services page */
+.pagehead{background:var(--deep);color:#fff}
+.pagehead p{color:#c9d8ee;font-size:18px;margin-top:12px;max-width:60ch}
+.svlist{display:grid;gap:0;border-top:1px solid var(--line)}
+.sv{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px 28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.sv .ic{width:72px;height:72px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.sv .ic svg{width:38px;height:38px}
+.sv p{color:var(--mute);font-size:17px;margin-top:6px;max-width:62ch}
+@media(max-width:700px){.sv{grid-template-columns:56px minmax(0,1fr)}.sv .ic{width:56px;height:56px}.sv .btn{grid-column:1/-1;justify-self:start}}
+/* forms */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+form.f{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px}
+form.f fieldset{grid-column:1/-1;border:0;padding:0;margin:0;display:contents}
+form.f legend{grid-column:1/-1;font:700 20px/1.2 "Barlow Condensed",sans-serif;color:var(--blue2);padding-top:6px}
+.fl{display:grid;gap:6px}.fl.w{grid-column:1/-1}
+.fl label,.fl .lb{font-weight:600;font-size:15px}
+.fl label .opt{font-weight:400;color:var(--mute)}
+.req{color:var(--or2)}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--blue2) 50%,var(--line))}
+.bad input,.bad select{border-color:#d4351c}
+.err{color:#d4351c;font-size:14px;display:none}.bad .err{display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;font-weight:600;cursor:pointer;background:var(--bg);white-space:nowrap}
+.seg input:checked+span{border-color:var(--blue2);background:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.qty{display:flex;align-items:stretch;max-width:180px}
+.qty button{width:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.qty button:first-child{border-radius:6px 0 0 6px}.qty button:last-child{border-radius:0 6px 6px 0}
+.qty input{border-radius:0;border-inline:0;text-align:center}
+.submit{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.submit .btn{min-height:56px;font-size:18px}
+.submit p{color:var(--mute);font-size:14px;flex:1 1 220px}
+/* summary */
+.sum{position:sticky;top:96px;display:grid;gap:16px}
+.box{background:var(--deep);color:#fff;border-radius:10px;padding:22px;overflow:hidden}
+.box h3{font-size:22px}
+.box .vis{height:150px;margin:14px 0 10px}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
+.box dt{color:#9fb6d6}.box dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.aside{border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px}
+.aside ol{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--mute)}
+@media(max-width:900px){.sum{position:static}}
+.ok{display:none;grid-column:1/-1;background:var(--bg);border:2px solid var(--wa);border-radius:10px;padding:28px;gap:12px}
+.ok.on{display:grid}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff}
+.ok h3{font-size:28px}
+.ok .refno{font:800 22px "Barlow Condensed",sans-serif;color:var(--blue2)}
+form.sent>*:not(.ok){display:none}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .txt{display:grid;gap:16px;font-size:18px}
+.about .txt p:first-child{font-size:22px;font-weight:600;line-height:1.4}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.pill{border-top:4px solid var(--or);background:var(--surf);padding:20px;border-radius:0 0 8px 8px}
+.pill p{color:var(--mute);margin-top:6px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.wabig{display:flex;align-items:center;gap:18px;background:var(--wa);color:#fff;text-decoration:none;border-radius:10px;padding:22px 24px}
+.wabig svg{width:52px;height:52px;flex:none}
+.wabig b{display:block;font:800 28px/1.05 "Barlow Condensed",sans-serif}
+.wabig span{font-size:20px;font-weight:600;white-space:nowrap}
+.wabig:hover{background:#178f45}
+.clist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.clist li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:start}
+.clist li:last-child{border-bottom:0}
+.clist svg{width:26px;height:26px;color:var(--blue2);margin-top:2px}
+.clist small{display:block;color:var(--mute);font-size:14px}
+.clist a{overflow-wrap:anywhere;font-weight:700;text-decoration:none;font-size:18px}
+.clist a:hover{text-decoration:underline}
+.map{margin-top:18px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+/* footer */
+footer{background:#06244d;color:#c9d8ee}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font:700 18px "Barlow Condensed",sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:820px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}}
+/* floating whatsapp */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:999px;padding:0 20px 0 14px;height:58px;font-weight:700;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fab svg{width:32px;height:32px}
+@media(max-width:600px){.fab span{display:none}.fab{padding:0;width:60px;justify-content:center}}
+.page{display:none}.page.on{display:block}
+.sample{font-size:13px;color:var(--mute);margin-top:12px}
+.hint{background:color-mix(in srgb,var(--or) 14%,var(--bg));border-left:4px solid var(--or);padding:12px 16px;border-radius:0 6px 6px 0;font-size:15px}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 6v12M10 6v12M14 6v12M18 6v12"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 14h18l-2.5 5h-13z"/><path d="M6 14V9h5v5M11 11h5v3"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14a8 8 0 0 0 16 0"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h7M9 16h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.5z"/></symbol>
+<symbol id="ctr" viewBox="0 0 120 52" preserveAspectRatio="none"><rect width="120" height="52" fill="currentColor"/><g fill="#000" opacity=".15"><rect x="9" y="5" width="3.2" height="42"/><rect x="16" y="5" width="3.2" height="42"/><rect x="23" y="5" width="3.2" height="42"/><rect x="30" y="5" width="3.2" height="42"/><rect x="37" y="5" width="3.2" height="42"/><rect x="44" y="5" width="3.2" height="42"/><rect x="51" y="5" width="3.2" height="42"/><rect x="58" y="5" width="3.2" height="42"/><rect x="65" y="5" width="3.2" height="42"/><rect x="72" y="5" width="3.2" height="42"/><rect x="79" y="5" width="3.2" height="42"/><rect x="86" y="5" width="3.2" height="42"/><rect x="93" y="5" width="3.2" height="42"/><rect x="100" y="5" width="3.2" height="42"/><rect x="107" y="5" width="3.2" height="42"/></g><rect width="120" height="4" fill="#fff" opacity=".28"/><rect y="46" width="120" height="6" fill="#000" opacity=".28"/><rect width="4" height="52" fill="#000" opacity=".22"/><rect x="116" width="4" height="52" fill="#000" opacity=".22"/></symbol>
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#f47a1f"/><path d="M11 10h5.5v7.5h7V10H29v20h-5.5v-7.5h-7V30H11z" fill="#fff"/></symbol>
+</defs>
+</svg>
+
+<header>
+<div class="hd">
+<a class="logo" href="#home" aria-label="HaldeFote Logística home">
+<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>Halde Fote</b><small>Logística</small></span>
+</a>
+<nav class="main" id="nav">
+<a href="#home" data-t="nHome">Home</a>
+<a href="#services" data-t="nServ">Services</a>
+<a href="#booking" data-t="nBook">Container Booking</a>
+<a href="#about" data-t="nAbout">About Us</a>
+<a href="#contact" data-t="nCont">Contact</a>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="pt" aria-pressed="false">PT</button>
+</div>
+<a class="btn or bk" href="#booking" data-t="bBook">Book a Container</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+<div class="hero">
+<div class="copy"><div>
+<h1 data-t="hTitle">Reliable Logistics &amp; Container Solutions in Angola</h1>
+<p class="sub" data-t="hSub">Transportation · Container Services · Marine Logistics</p>
+<p class="lead" data-t="hText">Halde Fote Logística provides efficient transportation, container handling and logistics support across Angola and the region. Fast response. Clear communication. Competitive solutions.</p>
+<div class="ctas">
+<a class="btn or" href="#booking" data-t="bBook">Book a Container</a>
+<a class="btn ghost" href="#booking" data-q="1" data-t="bQuote">Request a Quote</a>
+</div>
+</div>
+<form class="qb" id="qb" aria-label="Quick booking">
+<h3 data-t="qbTitle">Quick container request</h3>
+<div class="seg"><label><input type="radio" name="qtype" value="20ft" checked><span>20ft</span></label><label><input type="radio" name="qtype" value="40ft"><span>40ft</span></label><label><input type="radio" name="qtype" value="40ft High Cube"><span>40ft HC</span></label></div>
+<div class="row"><div class="fl"><label for="q-from" data-t="sFrom">From</label><input id="q-from" data-tp="phFrom" placeholder="e.g. Port of Luanda"></div><div class="fl"><label for="q-to" data-t="sTo">To</label><input id="q-to" data-tp="phTo" placeholder="e.g. Viana, Luanda"></div></div>
+<button class="btn or" type="submit" data-t="qbGo">Continue booking</button>
+<small data-t="qbNote">No payment needed. We confirm availability and rates first.</small>
+</form>
+</div>
+<svg class="scene" id="scene" viewBox="0 20 1600 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</div>
+<div class="facts"><ul>
+<li><svg><use href="#i-box"/></svg><span data-t="f1">20ft, 40ft &amp; 40ft High Cube</span></li>
+<li><svg><use href="#i-pin"/></svg><span data-t="f2">Based in Luanda, Angola</span></li>
+<li><svg><use href="#i-clock"/></svg><span data-t="f3">Fast response to every request</span></li>
+<li><svg><use href="#i-doc"/></svg><span data-t="f4">Book online in English or Portuguese</span></li>
+</ul></div>
+
+<div class="band"><div class="wrap">
+<div class="sh"><h2 data-t="soTitle">Our services</h2><p data-t="soText">Container, road and marine logistics, coordinated by one local team.</p></div>
+<div class="cards" id="homeCards"></div>
+</div></div>
+
+<div class="band why"><div class="wrap whyg">
+<div>
+<h2 data-t="wTitle">Why choose us</h2>
+<p data-t="wText">A local team that knows the ports, answers quickly and puts the terms in writing.</p>
+<div class="plate"><b data-t="plTitle">Halde Fote Logística, LDA</b>
+<dl><dt data-t="plA">Office</dt><dd>Office # 40, Cruzeiro, Luanda</dd><dt data-t="plB">Group</dt><dd data-t="plB2">Halde Fote group</dd><dt data-t="plC">Booking</dt><dd data-t="plC2">Online, 24/7</dd></dl></div>
+</div>
+<ul id="whyList"></ul>
+</div></div>
+
+<div class="band"><div class="wrap trak">
+<div>
+<h2 data-t="tkTitle">Every container followed, from request to delivery</h2>
+<p style="color:var(--mute);font-size:17px;margin-top:14px" data-t="tkText">Our operations team manages each booking in Trakio, our container management system, so you get one reference and clear status updates at every step.</p>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn blue" href="#booking" data-t="bBook">Book a Container</a></div>
+</div>
+<div class="track" aria-label="Example booking status">
+<div class="ref"><span>HFL-24817 · 2 × 40ft HC</span><span data-t="tkEx">Example</span></div>
+<ol id="steps"></ol>
+</div>
+</div></div>
+
+<div class="band cta"><div class="wrap">
+<h2 data-t="ctaTitle">Ready to move your cargo?</h2>
+<a class="btn blue" href="#booking" data-t="ctaBtn">Book a Container Now</a>
+</div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="page" id="p-services">
+<div class="band pagehead"><div class="wrap">
+<h1 data-t="nServ">Services</h1>
+<p data-t="svText">Clear services for containers, transport and vessels in Angola.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="svlist" id="svList"></div>
+</div></div>
+<div class="band cta"><div class="wrap">
+<h2 data-t="ctaTitle">Ready to move your cargo?</h2>
+<a class="btn blue" href="#booking" data-t="ctaBtn">Book a Container Now</a>
+</div></div>
+</section>
+
+<!-- BOOKING -->
+<section class="page" id="p-booking">
+<div class="band pagehead"><div class="wrap">
+<h1 data-t="bkTitle">Book a container</h1>
+<p data-t="bkText">Tell us what you need. It takes about two minutes.</p>
+</div></div>
+<div class="band"><div class="wrap fgrid">
+<form class="f" id="bookForm" novalidate>
+<fieldset><legend data-t="lgYou">Your details</legend>
+<div class="fl"><label for="b-name"><span data-t="fName">Full Name</span> <span class="req">*</span></label><input id="b-name" name="name" autocomplete="name" required><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl"><label for="b-co"><span data-t="fCo">Company Name</span> <span class="req">*</span></label><input id="b-co" name="company" autocomplete="organization" required><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl"><label for="b-mail"><span data-t="fMail">Email</span> <span class="req">*</span></label><input id="b-mail" name="email" type="email" autocomplete="email" required><span class="err" data-t="eMail">Please enter a valid email.</span></div>
+<div class="fl"><label for="b-tel"><span data-t="fTel">Phone / WhatsApp</span> <span class="req">*</span></label><input id="b-tel" name="phone" type="tel" autocomplete="tel" placeholder="+244" required><span class="err" data-t="eReq">Please fill in this field.</span></div>
+</fieldset>
+<fieldset><legend data-t="lgCtr">Containers</legend>
+<div class="fl w"><span class="lb"><span data-t="fType">Container Type</span> <span class="req">*</span></span>
+<div class="seg" id="b-type" role="radiogroup">
+<label><input type="radio" name="ctype" value="20ft" checked><span>20ft</span></label>
+<label><input type="radio" name="ctype" value="40ft"><span>40ft</span></label>
+<label><input type="radio" name="ctype" value="40ft High Cube"><span>40ft High Cube</span></label>
+<label><input type="radio" name="ctype" value="Other"><span data-t="oOther">Other</span></label>
+</div></div>
+<div class="fl"><label for="b-qty"><span data-t="fQty">Quantity of containers</span> <span class="req">*</span></label>
+<div class="qty"><button type="button" id="qm" aria-label="−">−</button><input id="b-qty" name="qty" type="number" inputmode="numeric" min="1" max="500" value="1"><button type="button" id="qp" aria-label="+">+</button></div></div>
+<div class="fl"><label for="b-date"><span data-t="fDate">Preferred date</span> <span class="req">*</span></label><input id="b-date" name="date" type="date" required><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl"><label for="b-from"><span data-t="fFrom">Origin / Pickup location</span> <span class="req">*</span></label><input id="b-from" name="origin" required data-tp="phFrom" placeholder="e.g. Port of Luanda"><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl"><label for="b-to"><span data-t="fTo">Destination / Delivery location</span> <span class="req">*</span></label><input id="b-to" name="destination" required data-tp="phTo" placeholder="e.g. Viana, Luanda"><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl w"><label for="b-cargo"><span data-t="fCargo">Type of cargo</span> <span class="opt" data-t="optional">(optional)</span></label><input id="b-cargo" name="cargo" data-tp="phCargo" placeholder="e.g. building materials, general cargo"></div>
+<div class="fl w"><label for="b-msg" data-t="fMsg">Special requirements / Message</label><textarea id="b-msg" name="message"></textarea></div>
+<div class="fl w"><span class="lb" data-t="fLang">Language preference</span>
+<div class="seg"><label><input type="radio" name="lang" value="English" checked><span data-t="oEn">English</span></label><label><input type="radio" name="lang" value="Português"><span data-t="oPt">Portuguese</span></label></div></div>
+</fieldset>
+<div class="submit"><button class="btn or" type="submit" data-t="bSend">Send booking request</button><p data-t="bkNote">Our team will confirm availability and provide final rates within a short time.</p></div>
+<div class="ok" id="bookOk" role="status" aria-live="polite">
+<div class="tick"><svg width="30" height="30"><use href="#i-check"/></svg></div>
+<h3 data-t="okTitle">Thank you. Your container booking request has been received. Our team will contact you shortly.</h3>
+<p class="refno" id="refno"></p>
+<p data-t="bkNote">Our team will confirm availability and provide final rates within a short time.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><button class="btn blue" type="button" id="again" data-t="bAgain">Book another container</button><a class="btn wa" href="#" data-wa><svg><use href="#i-wa"/></svg><span data-t="bWa">WhatsApp us</span></a></div>
+</div>
+</form>
+<aside class="sum">
+<div class="box" aria-live="polite">
+<h3 data-t="sumTitle">Your request</h3>
+<svg class="vis" id="vis" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+<dl id="sumDl"></dl>
+</div>
+<div class="aside">
+<h3 style="font-size:20px" data-t="nextTitle">What happens next</h3>
+<ol><li data-t="n1">You receive a confirmation email.</li><li data-t="n2">Our operations team checks availability.</li><li data-t="n3">We send final rates and confirm your booking.</li></ol>
+<a class="btn wa" href="#" data-wa style="margin-top:6px"><svg><use href="#i-wa"/></svg><span data-t="bWaQ">Questions? WhatsApp us</span></a>
+</div>
+</aside>
+</div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+<div class="band pagehead"><div class="wrap"><h1 data-t="nAbout">About Us</h1></div></div>
+<div class="band"><div class="wrap about">
+<div class="txt">
+<p data-t="ab1">Halde Fote Logística, LDA is the logistics arm of the Halde Fote group. We specialise in transportation, container services and marine logistics support in Angola.</p>
+<p data-t="ab2">Our goal is to provide reliable, clear and efficient logistics solutions to our clients, with strong local knowledge and responsive commercial support.</p>
+<p data-t="ab3">We work closely with Halde Fote Trading to offer integrated solutions when clients need both fuel supply and logistics services.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn or" href="#booking" data-t="bBook">Book a Container</a><a class="btn blue" href="#contact" data-t="bTalk">Talk to our team</a></div>
+</div>
+<svg viewBox="0 0 400 300" aria-hidden="true" style="width:100%;height:auto">
+<rect x="0" y="230" width="400" height="70" fill="var(--surf)"/>
+<use href="#ctr" x="20" y="170" width="140" height="60" color="#0b4ea2"/><use href="#ctr" x="160" y="170" width="140" height="60" color="#f47a1f"/><use href="#ctr" x="90" y="110" width="140" height="60" color="#3b82e0"/><use href="#ctr" x="300" y="170" width="80" height="60" color="#0b4ea2"/>
+<text x="110" y="148" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22">HALDE FOTE</text>
+<text x="34" y="208" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18" data-t="abLog">LOGÍSTICA</text>
+<text x="174" y="208" fill="#1a0d02" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18" data-t="abTr">TRADING</text>
+</svg>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap pillars">
+<div class="pill"><h3 data-t="pl1">Local knowledge</h3><p data-t="pl1t">We know Angolan ports, routes and procedures.</p></div>
+<div class="pill"><h3 data-t="pl2">Clear terms</h3><p data-t="pl2t">Simple quotes and commercial terms, in writing.</p></div>
+<div class="pill"><h3 data-t="pl3">Responsive support</h3><p data-t="pl3t">One team that answers quickly, by phone, email or WhatsApp.</p></div>
+</div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact">
+<div class="band pagehead"><div class="wrap">
+<h1 data-t="nCont">Contact</h1>
+<p data-t="ctText">Call, write or WhatsApp us. We reply fast.</p>
+</div></div>
+<div class="band"><div class="wrap cgrid">
+<div>
+<a class="wabig" href="#" data-wa><svg><use href="#i-wa"/></svg><div><b data-t="waBig">Chat on WhatsApp</b><span class="waNum">+244 923 000 000</span></div></a>
+<ul class="clist">
+<li><svg><use href="#i-pin"/></svg><div><small data-t="cAddr">Address</small><strong>Halde Fote Logística, LDA</strong><br><span data-t="addr">Office # 40, Cruzeiro, near Banco Sol, Luanda – Angola</span></div></li>
+<li><svg><use href="#i-phone"/></svg><div><small data-t="cPhone">Phone</small><a href="tel:+244923000000">+244 923 000 000</a><br><a href="tel:+244222000000">+244 222 000 000</a></div></li>
+<li><svg><use href="#i-mail"/></svg><div><small data-t="cMail">Email</small><a href="mailto:operations@haldefotelogistica.com">operations@haldefotelogistica.com</a></div></li>
+<li><svg><use href="#i-clock"/></svg><div><small data-t="cHours">Office hours</small><span data-t="hours">Monday to Friday, 08:00–17:00</span></div></li>
+</ul>
+<p class="sample" data-t="sample">Phone numbers, email and hours are placeholders until confirmed.</p>
+<a class="btn or" href="#booking" style="margin-top:18px;width:100%" data-t="bBook">Book a Container</a>
+</div>
+<form class="f" id="contactForm" novalidate>
+<legend style="grid-column:1/-1;font:800 28px/1.1 'Barlow Condensed',sans-serif" data-t="cfTitle">Send us a message</legend>
+<div class="fl"><label for="c-name"><span data-t="fNameS">Name</span> <span class="req">*</span></label><input id="c-name" autocomplete="name" required><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="fl"><label for="c-co" data-t="fCoS">Company</label><input id="c-co" autocomplete="organization"></div>
+<div class="fl"><label for="c-mail"><span data-t="fMail">Email</span> <span class="req">*</span></label><input id="c-mail" type="email" autocomplete="email" required><span class="err" data-t="eMail">Please enter a valid email.</span></div>
+<div class="fl"><label for="c-tel" data-t="fTelS">Phone</label><input id="c-tel" type="tel" autocomplete="tel" placeholder="+244"></div>
+<div class="fl w"><span class="lb" data-t="fEnq">Type of enquiry</span>
+<div class="seg"><label><input type="radio" name="enq" value="Container Booking" checked><span data-t="eq1">Container Booking</span></label><label><input type="radio" name="enq" value="Transportation"><span data-t="eq2">Transportation</span></label><label><input type="radio" name="enq" value="Other"><span data-t="oOther">Other</span></label></div></div>
+<div class="fl w"><label for="c-msg"><span data-t="fMsgS">Message</span> <span class="req">*</span></label><textarea id="c-msg" required></textarea><span class="err" data-t="eReq">Please fill in this field.</span></div>
+<div class="submit"><button class="btn blue" type="submit" data-t="bSendMsg">Send message</button></div>
+<div class="ok" id="contactOk" role="status" aria-live="polite">
+<div class="tick"><svg width="30" height="30"><use href="#i-check"/></svg></div>
+<h3 data-t="okMsg">Thank you. Your message has been received. Our team will contact you shortly.</h3>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn or" href="#booking" data-t="bBook">Book a Container</a></div>
+</div>
+</form>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div class="ft">
+<div><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Halde Fote</b><small>Logística</small></span></a>
+<p style="margin-top:14px;max-width:36ch" data-t="ftText">Transportation, container services and marine logistics support in Angola.</p></div>
+<div><h4 data-t="ftPages">Pages</h4><ul><li><a href="#home" data-t="nHome">Home</a></li><li><a href="#services" data-t="nServ">Services</a></li><li><a href="#booking" data-t="nBook">Container Booking</a></li><li><a href="#about" data-t="nAbout">About Us</a></li><li><a href="#contact" data-t="nCont">Contact</a></li></ul></div>
+<div><h4 data-t="nServ">Services</h4><ul id="ftServ"></ul></div>
+<div><h4 data-t="nCont">Contact</h4><ul><li data-t="addr">Office # 40, Cruzeiro, near Banco Sol, Luanda – Angola</li><li>+244 923 000 000</li><li style="overflow-wrap:anywhere">operations@haldefotelogistica.com</li></ul></div>
+</div>
+<div class="legal"><span>© <span id="yr"></span> Halde Fote Logística, LDA</span><span data-t="ftGroup">Part of the Halde Fote group</span></div>
+</div></footer>
+
+<a class="fab" href="#" data-wa aria-label="WhatsApp"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+
+<script>
+{
+const WA='244923000000';
+const T={
+nHome:['Home','Início'],nServ:['Services','Serviços'],nBook:['Container Booking','Reserva de Contentores'],nAbout:['About Us','Sobre Nós'],nCont:['Contact','Contacto'],
+bBook:['Book a Container','Reservar Contentor'],bQuote:['Request a Quote','Pedir Orçamento'],
+hTitle:['Reliable Logistics & Container Solutions in Angola','Soluções Logísticas e de Contentores Fiáveis em Angola'],
+hSub:['Transportation · Container Services · Marine Logistics','Transporte · Serviços de Contentores · Logística Marítima'],
+hText:['Halde Fote Logística provides efficient transportation, container handling and logistics support across Angola and the region. Fast response. Clear communication. Competitive solutions.','A Halde Fote Logística oferece transporte eficiente, manuseamento de contentores e apoio logístico em Angola e na região. Resposta rápida. Comunicação clara. Soluções competitivas.'],
+f1:['20ft, 40ft & 40ft High Cube','20ft, 40ft e 40ft High Cube'],f2:['Based in Luanda, Angola','Sediados em Luanda, Angola'],f3:['Fast response to every request','Resposta rápida a cada pedido'],f4:['Book online in English or Portuguese','Reserve online em inglês ou português'],
+soTitle:['Our services','Os nossos serviços'],soText:['Container, road and marine logistics, coordinated by one local team.','Logística de contentores, rodoviária e marítima, coordenada por uma equipa local.'],
+more:['Book this service','Reservar este serviço'],
+wTitle:['Why choose us','Porquê escolher-nos'],wText:['A local team that knows the ports, answers quickly and puts the terms in writing.','Uma equipa local que conhece os portos, responde depressa e coloca as condições por escrito.'],
+plTitle:['Halde Fote Logística, LDA','Halde Fote Logística, LDA'],plA:['Office','Escritório'],plB:['Group','Grupo'],plB2:['Halde Fote group','Grupo Halde Fote'],plC:['Booking','Reservas'],plC2:['Online, 24/7','Online, 24/7'],
+tkTitle:['Every container followed, from request to delivery','Cada contentor acompanhado, do pedido à entrega'],
+tkText:['Our operations team manages each booking in Trakio, our container management system, so you get one reference and clear status updates at every step.','A nossa equipa de operações gere cada reserva no Trakio, o nosso sistema de gestão de contentores, para que tenha uma referência e atualizações claras em cada etapa.'],
+tkEx:['Example','Exemplo'],
+ctaTitle:['Ready to move your cargo?','Pronto para movimentar a sua carga?'],ctaBtn:['Book a Container Now','Reservar Contentor Agora'],
+svText:['Clear services for containers, transport and vessels in Angola.','Serviços claros para contentores, transporte e embarcações em Angola.'],
+bkTitle:['Book a container','Reservar um contentor'],bkText:['Tell us what you need. It takes about two minutes.','Diga-nos o que precisa. Demora cerca de dois minutos.'],
+lgYou:['Your details','Os seus dados'],lgCtr:['Containers','Contentores'],
+fName:['Full Name','Nome Completo'],fCo:['Company Name','Nome da Empresa'],fMail:['Email','Email'],fTel:['Phone / WhatsApp','Telefone / WhatsApp'],
+fType:['Container Type','Tipo de Contentor'],oOther:['Other','Outro'],fQty:['Quantity of containers','Quantidade de contentores'],
+fFrom:['Origin / Pickup location','Origem / Local de recolha'],fTo:['Destination / Delivery location','Destino / Local de entrega'],fDate:['Preferred date','Data preferida'],
+fCargo:['Type of cargo','Tipo de carga'],optional:['(optional)','(opcional)'],fMsg:['Special requirements / Message','Requisitos especiais / Mensagem'],
+fLang:['Language preference','Preferência de idioma'],oEn:['English','Inglês'],oPt:['Portuguese','Português'],
+phFrom:['e.g. Port of Luanda','ex.: Porto de Luanda'],phTo:['e.g. Viana, Luanda','ex.: Viana, Luanda'],phCargo:['e.g. building materials, general cargo','ex.: materiais de construção, carga geral'],
+bSend:['Send booking request','Enviar pedido de reserva'],
+bkNote:['Our team will confirm availability and provide final rates within a short time.','A nossa equipa confirmará a disponibilidade e fornecerá os preços finais dentro de pouco tempo.'],
+okTitle:['Thank you. Your container booking request has been received. Our team will contact you shortly.','Obrigado. O seu pedido de reserva de contentor foi recebido. A nossa equipa entrará em contacto em breve.'],
+refLbl:['Your reference','A sua referência'],
+bAgain:['Book another container','Reservar outro contentor'],bWa:['WhatsApp us','Fale connosco no WhatsApp'],bWaQ:['Questions? WhatsApp us','Dúvidas? Fale connosco no WhatsApp'],
+eReq:['Please fill in this field.','Preencha este campo.'],eMail:['Please enter a valid email.','Introduza um email válido.'],
+sumTitle:['Your request','O seu pedido'],sType:['Type','Tipo'],sQty:['Quantity','Quantidade'],sRoute:['Route','Rota'],sDate:['Date','Data'],sNone:['Not set yet','Por definir'],
+nextTitle:['What happens next','O que acontece a seguir'],n1:['You receive a confirmation email.','Recebe um email de confirmação.'],n2:['Our operations team checks availability.','A nossa equipa de operações verifica a disponibilidade.'],n3:['We send final rates and confirm your booking.','Enviamos os preços finais e confirmamos a reserva.'],
+ab1:['Halde Fote Logística, LDA is the logistics arm of the Halde Fote group. We specialise in transportation, container services and marine logistics support in Angola.','A Halde Fote Logística, LDA é o braço logístico do grupo Halde Fote. Especializamo-nos em transporte, serviços de contentores e apoio de logística marítima em Angola.'],
+ab2:['Our goal is to provide reliable, clear and efficient logistics solutions to our clients, with strong local knowledge and responsive commercial support.','O nosso objetivo é fornecer soluções logísticas fiáveis, claras e eficientes aos nossos clientes, com forte conhecimento local e apoio comercial responsivo.'],
+ab3:['We work closely with Halde Fote Trading to offer integrated solutions when clients need both fuel supply and logistics services.','Trabalhamos em estreita colaboração com a Halde Fote Trading para oferecer soluções integradas quando os clientes necessitam de abastecimento de combustível e serviços de logística.'],
+abLog:['LOGÍSTICA','LOGÍSTICA'],abTr:['TRADING','TRADING'],bTalk:['Talk to our team','Fale com a nossa equipa'],
+pl1:['Local knowledge','Conhecimento local'],pl1t:['We know Angolan ports, routes and procedures.','Conhecemos os portos, rotas e procedimentos angolanos.'],
+pl2:['Clear terms','Condições claras'],pl2t:['Simple quotes and commercial terms, in writing.','Orçamentos e condições comerciais simples, por escrito.'],
+pl3:['Responsive support','Apoio responsivo'],pl3t:['One team that answers quickly, by phone, email or WhatsApp.','Uma equipa que responde depressa, por telefone, email ou WhatsApp.'],
+ctText:['Call, write or WhatsApp us. We reply fast.','Ligue, escreva ou envie WhatsApp. Respondemos depressa.'],
+waBig:['Chat on WhatsApp','Conversar no WhatsApp'],cAddr:['Address','Morada'],addr:['Office # 40, Cruzeiro, near Banco Sol, Luanda – Angola','Office # 40, Cruzeiro, perto do Banco Sol, Luanda – Angola'],
+cPhone:['Phone','Telefone'],cMail:['Email','Email'],cHours:['Office hours','Horário'],hours:['Monday to Friday, 08:00–17:00','Segunda a sexta, 08:00–17:00'],
+sample:['Phone numbers, email and hours are placeholders until confirmed.','Telefones, email e horário são provisórios até confirmação.'],
+cfTitle:['Send us a message','Envie-nos uma mensagem'],fNameS:['Name','Nome'],fCoS:['Company','Empresa'],fTelS:['Phone','Telefone'],fEnq:['Type of enquiry','Tipo de pedido'],
+eq1:['Container Booking','Reserva de Contentor'],eq2:['Transportation','Transporte'],fMsgS:['Message','Mensagem'],bSendMsg:['Send message','Enviar mensagem'],
+okMsg:['Thank you. Your message has been received. Our team will contact you shortly.','Obrigado. A sua mensagem foi recebida. A nossa equipa entrará em contacto em breve.'],
+ftText:['Transportation, container services and marine logistics support in Angola.','Transporte, serviços de contentores e apoio de logística marítima em Angola.'],
+ftPages:['Pages','Páginas'],ftGroup:['Part of the Halde Fote group','Parte do grupo Halde Fote'],
+qbTitle:['Quick container request','Pedido rápido de contentor'],sFrom:['From','De'],sTo:['To','Para'],qbGo:['Continue booking','Continuar reserva'],qbNote:['No payment needed. We confirm availability and rates first.','Sem pagamento. Confirmamos primeiro a disponibilidade e os preços.'],
+waMsg:['Hello Halde Fote Logística, I would like information about container services.','Olá Halde Fote Logística, gostaria de informações sobre serviços de contentores.']
+};
+const ICON={c:'i-box',t:'i-truck',m:'i-ship',a:'i-anchor',d:'i-doc'};
+const HOME=[
+['c',['Container Services','Serviços de Contentores'],['Booking, handling and coordination of 20ft and 40ft containers.','Reserva, manuseamento e coordenação de contentores de 20ft e 40ft.']],
+['t',['Transportation','Transporte'],['Road and logistics transport solutions for cargo and containers.','Soluções de transporte rodoviário e logístico para carga e contentores.']],
+['m',['Marine Logistics','Logística Marítima'],['Support for vessel-related logistics, including barge operations.','Apoio à logística relacionada com embarcações, incluindo operações com barcaça.']],
+['a',['Ship Agency Support','Apoio de Agência Marítima'],['Coordination and operational assistance for vessels in Angolan ports.','Coordenação e assistência operacional a embarcações nos portos angolanos.']],
+['d',['Customs & Coordination','Alfândega e Coordenação'],['Support with documentation and coordination with local authorities (if applicable).','Apoio com documentação e coordenação com as autoridades locais (se aplicável).']]];
+const SERV=[
+['c',['Container Services','Serviços de Contentores'],['Booking and management of 20ft and 40ft containers for import, export and local movements.','Reserva e gestão de contentores de 20ft e 40ft para importação, exportação e movimentos locais.']],
+['t',['Transportation','Transporte'],['Road transport and logistics solutions for containers and general cargo within Angola.','Soluções de transporte rodoviário e logístico para contentores e carga geral em Angola.']],
+['m',['Marine Logistics','Logística Marítima'],['Marine logistics support, including barge operations and vessel-related logistics services.','Apoio de logística marítima, incluindo operações com barcaça e serviços logísticos relacionados com embarcações.']],
+['a',['Ship Agency Support','Apoio de Agência Marítima'],['Operational assistance, port coordination and support for vessels calling Angolan ports.','Assistência operacional, coordenação portuária e apoio a embarcações que fazem escala em portos angolanos.']],
+['d',['Additional Logistics Support','Apoio Logístico Adicional'],['Coordination of documentation, scheduling and local logistics requirements.','Coordenação de documentação, agendamento e requisitos logísticos locais.']]];
+const WHY=[['Local knowledge of Angolan ports and procedures','Conhecimento local dos portos e procedimentos angolanos'],['Reliable and responsive service','Serviço fiável e responsivo'],['Clear commercial terms','Condições comerciais claras'],['Ability to book containers online','Possibilidade de reservar contentores online'],['Strong operational support','Forte apoio operacional']];
+const STEPS=[['done',['Request received','Pedido recebido'],'08:14'],['done',['Availability and rates confirmed','Disponibilidade e preços confirmados'],'10:02'],['now',['Containers released at Port of Luanda','Contentores libertados no Porto de Luanda'],'13:40'],['',['On the road to Viana','Em trânsito para Viana'],''],['',['Delivered','Entregue'],'']];
+let L='en';
+try{const s=localStorage.getItem('hfl-lang');if(s==='pt'||s==='en')L=s;else if((navigator.language||'').toLowerCase().startsWith('pt'))L='pt'}catch(e){}
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const tx=k=>(T[k]||[k,k])[L==='pt'?1:0],pick=a=>a[L==='pt'?1:0];
+const ic=k=>`<svg><use href="#${ICON[k]}"/></svg>`;
+function render(){
+$('#homeCards').innerHTML=HOME.map(s=>`<article class="card"><div class="ic">${ic(s[0])}</div><h3>${pick(s[1])}</h3><p>${pick(s[2])}</p><a class="more" href="#booking">${tx('more')} →</a></article>`).join('');
+$('#svList').innerHTML=SERV.map(s=>`<article class="sv"><div class="ic">${ic(s[0])}</div><div><h3>${pick(s[1])}</h3><p>${pick(s[2])}</p></div><a class="btn or" href="#booking">${tx('bBook')}</a></article>`).join('');
+$('#ftServ').innerHTML=SERV.map(s=>`<li><a href="#services">${pick(s[1])}</a></li>`).join('');
+$('#whyList').innerHTML=WHY.map(w=>`<li><svg><use href="#i-check"/></svg><span>${pick(w)}</span></li>`).join('');
+$('#steps').innerHTML=STEPS.map(s=>`<li class="${s[0]}"><i></i><span>${pick(s[1])}</span><small>${s[2]}</small></li>`).join('');
+}
+function apply(){
+document.documentElement.lang=L==='pt'?'pt-AO':'en';
+$$('[data-t]').forEach(e=>{e.textContent=tx(e.dataset.t)});
+$$('[data-tp]').forEach(e=>{e.placeholder=tx(e.dataset.tp)});
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(tx('waMsg'));
+$$('[data-wa]').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});
+render();summary();
+if($('#refno').dataset.r)$('#refno').textContent=tx('refLbl')+': '+$('#refno').dataset.r;
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('hfl-lang',L)}catch(e){}apply()}));
+/* routing */
+const PAGES=['home','services','booking','about','contact'];
+function route(){
+const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';
+$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+$$('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+$('#burger').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+/* booking summary */
+const bf=$('#bookForm');
+const today=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#b-date').min=iso(today);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function summary(){
+const type=(bf.querySelector('[name=ctype]:checked')||{}).value||'20ft';
+let q=parseInt($('#b-qty').value,10);if(!(q>0))q=1;
+const from=$('#b-from').value.trim(),to=$('#b-to').value.trim(),d=$('#b-date').value;
+const w=type==='20ft'?96:type==='Other'?130:196,h=type==='40ft High Cube'?46:40,gap=6;
+const cols=Math.max(1,Math.floor((206+gap)/(w+gap))),show=Math.min(q,cols*3);
+let out='';for(let i=0;i<show;i++){const r=Math.floor(i/cols),c=i%cols;const x=10+c*(w+gap),y=140-h-r*(h+gap);if(y<0)break;out+=`<use href="#ctr" x="${x}" y="${y}" width="${w}" height="${h}" color="${i%2?'#3b82e0':'#f47a1f'}"/>`}
+const lbl=type==='Other'?tx('oOther'):type;
+out+=`<text x="310" y="70" text-anchor="end" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="44">${q}×</text><text x="310" y="100" text-anchor="end" fill="#ffb27a" font-family="Barlow,sans-serif" font-weight="700" font-size="18">${esc(lbl)}</text>`;
+$('#vis').innerHTML=out;
+let dl='';
+if(d){const [Y,M,D]=d.split('-').map(Number);dl=new Date(Y,M-1,D).toLocaleDateString(L==='pt'?'pt-PT':'en-GB',{day:'numeric',month:'short',year:'numeric'})}
+$('#sumDl').innerHTML=`<dt>${tx('sType')}</dt><dd>${esc(lbl)}</dd><dt>${tx('sQty')}</dt><dd>${q}</dd><dt>${tx('sRoute')}</dt><dd>${from||to?esc(from||'…')+' → '+esc(to||'…'):tx('sNone')}</dd><dt>${tx('sDate')}</dt><dd>${dl||tx('sNone')}</dd>`;
+}
+bf.addEventListener('input',summary);bf.addEventListener('change',summary);
+$('#qm').addEventListener('click',()=>{const i=$('#b-qty');i.value=Math.max(1,(parseInt(i.value,10)||1)-1);summary()});
+$('#qp').addEventListener('click',()=>{const i=$('#b-qty');i.value=Math.min(500,(parseInt(i.value,10)||0)+1);summary()});
+function check(f){let ok=true,first=null;$$('[required]',f).forEach(i=>{const v=i.value.trim();const good=v&&(i.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));i.closest('.fl').classList.toggle('bad',!good);i.setAttribute('aria-invalid',!good);if(!good){ok=false;first=first||i}});if(first)first.focus();return ok}
+$$('[required]').forEach(i=>i.addEventListener('input',()=>{const fl=i.closest('.fl');if(fl.classList.contains('bad')&&i.value.trim())fl.classList.remove('bad')}));
+bf.addEventListener('submit',e=>{e.preventDefault();if(!check(bf))return;
+/* TODO backend: POST FormData(bf) to the booking endpoint, which emails the client and operations */
+const r='HFL-'+(10000+Math.floor(Math.random()*89999));$('#refno').dataset.r=r;$('#refno').textContent=tx('refLbl')+': '+r;
+bf.classList.add('sent');$('#bookOk').classList.add('on');bf.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#again').addEventListener('click',()=>{bf.reset();bf.classList.remove('sent');$('#bookOk').classList.remove('on');$('#refno').dataset.r='';summary()});
+const cf=$('#contactForm');
+cf.addEventListener('submit',e=>{e.preventDefault();if(!check(cf))return;cf.classList.add('sent');$('#contactOk').classList.add('on')});
+$('#qb').addEventListener('submit',e=>{e.preventDefault();const t=$('#qb [name=qtype]:checked').value;const r=bf.querySelector('[name=ctype][value="'+t+'"]');if(r)r.checked=true;$('#b-from').value=$('#q-from').value;$('#b-to').value=$('#q-to').value;summary();location.hash='booking';setTimeout(()=>$('#b-name').focus(),50)});
+$('#yr').textContent=today.getFullYear();
+apply();route();
+/* hero: container terminal seen from the land side. Each crane runs a dual cycle:
+   unload a box from the ship onto an empty truck, then load an export box from the next truck onto the ship. */
+{
+const sv=$('#scene');
+const setVB=()=>sv.setAttribute('viewBox',innerWidth<1000?'290 30 700 520':'0 20 1600 540');
+setVB();addEventListener('resize',setVB);
+let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;const f=Math.round;
+const OR='#f47a1f',ORD='#c2560a',ORL='#ffb27a',INK='#0b1a30',PICK='#f47a1f';
+const CT=['#0b4ea2','#e8eef7','#3b82e0','#1d3f73','#8597b0','#d9600a','#2b6cc4'];
+const box=(x,y,w,h,c,cl)=>`<use${cl?` class="${cl}"`:''} href="#ctr" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" color="${c}"/>`;
+const DECK=330,QW=414,CW=96,CH=26,SPR=160,BOX=168,CY=130,T=24;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let o=`<defs>
+<linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4d" stop-opacity="0"/><stop offset="1" stop-color="#ff9a4d" stop-opacity=".35"/></linearGradient>
+<linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7ad6"/><stop offset="1" stop-color="#0a3f86"/></linearGradient>
+<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3760"/><stop offset="1" stop-color="#0a1830"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d8ee"/></linearGradient>
+<linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14396e"/><stop offset="1" stop-color="#0a2550"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a4d"/><stop offset=".6" stop-color="#f47a1f"/><stop offset="1" stop-color="#c2560a"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe2b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></radialGradient>
+</defs>`;
+/* sky glow and clouds */
+o+=`<rect y="170" width="1600" height="140" fill="url(#hz)"/>`;
+o+=`<g class="clouds">`+[[140,120,240],[620,70,170],[1080,140,280],[1460,90,200],[1880,130,240]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="16" rx="8" fill="#fff" opacity=".07"/><rect x="${x+40}" y="${y-11}" width="${f(w*.45)}" height="16" rx="8" fill="#fff" opacity=".07"/>`).join('')+`</g>`;
+/* far shore of the bay */
+[[.28,'#4a86d6',16,60,.05],[.5,'#1f5cb0',12,90,.1]].forEach(([op,c,mh,vh,pw])=>{let x=-20;while(x<1620){const w=18+R()*44,h=mh+R()*vh,y=300-h;o+=`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}" opacity="${op}"/>`;for(let wy=y+7;wy<292;wy+=10)for(let wx=x+4;wx<x+w-5;wx+=8)if(R()<pw)o+=`<rect x="${f(wx)}" y="${f(wy)}" width="3" height="4" fill="#ffd9a8" opacity="${op+.25}"/>`;x+=w+3+R()*16}});
+o+=`<rect y="300" width="1600" height="${QW-300}" fill="url(#sea2)"/><g class="waves">`;for(let i=0;i<26;i++)o+=`<rect x="${f(R()*1600)}" y="${f(304+R()*20)}" width="${f(14+R()*40)}" height="2" rx="1" fill="#9cc4f5" opacity=".35"/>`;o+=`</g>`;
+o+=`<g class="gulls">`+[[1700,150],[1728,166],[1756,144],[1900,210]].map(([x,y])=>`<path class="flap" d="M${x} ${y}q7 -7 14 0q7 -7 14 0" fill="none" stroke="#e8eef7" stroke-width="2.2" stroke-linecap="round"/>`).join('')+`</g>`;
+/* the vessel, broadside */
+o+=`<path d="M60 330H1500L1530 334L1522 ${QW}H96Q70 372 60 330Z" fill="url(#hull)"/><rect x="60" y="324" width="1442" height="8" fill="#e8eef7"/><rect x="60" y="332" width="1442" height="2" fill="#9fb6d6"/>`;
+o+=`<text x="112" y="380" fill="${OR}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="24" letter-spacing="2">HALDE FOTE</text><circle cx="86" cy="350" r="5" fill="#0a1830"/>`;
+o+=`<rect x="118" y="272" width="3" height="52" fill="#e8eef7"/><rect x="108" y="284" width="24" height="2" fill="#e8eef7"/><circle class="blink" cx="119.5" cy="270" r="3" fill="#ff4d4d"/>`;
+const CRANES=[{c:548,lane:474,d:0},{c:1048,lane:532,d:-T/2}];
+const isCraneBay=x=>CRANES.find(k=>k.c===x+CW/2);
+for(let i=0;i<11;i++){const x=200+i*100,k=isCraneBay(x);const n=k?2:2+f(R()*3);let y=DECK;for(let t=0;t<n;t++){y-=CH;o+=box(x,y,CW,CH,CT[f(R()*6)])}if(k)o+=box(x,y-CH,CW,CH,PICK,'s'+CRANES.indexOf(k));o+=`<rect x="${x+CW}" y="${y}" width="4" height="${DECK-y}" fill="#7a8ea8" opacity=".5"/>`}
+o+=`<rect x="1316" y="162" width="108" height="164" fill="url(#wall)"/><rect x="1302" y="150" width="136" height="14" fill="#fff"/><rect x="1302" y="162" width="136" height="3" fill="#9fb6d6"/>`;
+for(let r=0;r<7;r++)for(let c=0;c<7;c++)o+=`<rect x="${1326+c*13}" y="${174+r*21}" width="8" height="7" fill="${r===0?'#3b82e0':'#7fa7d9'}"/>`;
+o+=`<rect x="1440" y="118" width="38" height="86" fill="${OR}"/><rect x="1440" y="132" width="38" height="10" fill="#0b4ea2"/><rect x="1437" y="112" width="44" height="8" fill="${INK}"/><rect x="1368" y="108" width="3" height="42" fill="#e8eef7"/><circle class="blink" cx="1369.5" cy="106" r="3" fill="#ffe2b8"/>`;
+/* quay apron with lanes */
+o+=`<rect y="${QW}" width="1600" height="${580-QW}" fill="url(#apron)"/><rect y="${QW-2}" width="1600" height="7" fill="#4b7fc4"/><rect y="${QW+5}" width="1600" height="2" fill="#08224a"/><rect y="432" width="1600" height="3" fill="#ffd400" opacity=".55"/>`;
+for(let x=10;x<1600;x+=64)o+=`<rect x="${x}" y="499" width="34" height="4" rx="2" fill="#dbe7f8" opacity=".35"/>`;
+o+=`<rect y="552" width="1600" height="3" fill="#ffd400" opacity=".4"/>`;
+[150,330,760,900,1250,1540].forEach(x=>{o+=`<rect x="${x-7}" y="${QW-9}" width="14" height="9" rx="2" fill="${INK}"/><rect x="${x-9}" y="${QW-11}" width="18" height="4" rx="2" fill="${INK}"/>`});
+[[150,140],[1540,1500]].forEach(([b,h])=>{o+=`<path d="M${h} 334Q${(b+h)/2} ${QW-4} ${b} ${QW-8}" fill="none" stroke="#dbe7f8" stroke-width="1.6" opacity=".7"/>`});
+/* floodlight masts */
+[[300,70],[800,60],[1290,70]].forEach(([x,t])=>{o+=`<circle cx="${x}" cy="${t+8}" r="70" fill="url(#glow)" opacity=".45"/><rect x="${x-2}" y="${t}" width="5" height="${548-t}" fill="#c9d8ee"/><rect x="${x-18}" y="${t}" width="36" height="12" rx="2" fill="#fff4e0"/><rect x="${x-18}" y="${t+12}" width="36" height="2" fill="#9fb6d6"/><rect x="${x-8}" y="544" width="17" height="6" fill="${INK}"/>`});
+/* crane parts */
+const back=(c)=>`<rect x="${c-80}" y="108" width="9" height="${QW-108}" fill="#b4510b"/><rect x="${c+71}" y="108" width="9" height="${QW-108}" fill="#b4510b"/>`+
+`<path d="M${c-92} 108L${c-16} 38H${c+16}L${c+92} 108" fill="none" stroke="${OR}" stroke-width="9" stroke-linejoin="round"/><path d="M${c-16} 38L${c} 96L${c+16} 38" fill="none" stroke="${ORD}" stroke-width="4"/>`+
+`<rect x="${c-58}" y="64" width="116" height="32" fill="url(#wall)"/>${[0,1,2,3].map(i=>`<rect x="${c-48+i*26}" y="72" width="14" height="8" fill="#3b82e0"/>`).join('')}<rect x="${c-66}" y="94" width="132" height="16" fill="${ORD}"/>`+
+`<rect x="${c-116}" y="106" width="232" height="24" fill="${OR}"/><rect x="${c-116}" y="106" width="232" height="3" fill="${ORL}"/><rect x="${c-116}" y="127" width="232" height="3" fill="${ORD}"/><circle class="blink" cx="${c}" cy="33" r="4" fill="#ff4d4d"/>`+
+`<rect x="${c+44}" y="130" width="30" height="24" fill="url(#wall)"/><rect x="${c+48}" y="136" width="22" height="9" fill="#3b82e0"/>`;
+const front=(c)=>`<path d="M${c-100} 134L${c+100} 220M${c+100} 134L${c-100} 220" stroke="${ORD}" stroke-width="5"/>`+
+`<rect x="${c-114}" y="108" width="14" height="440" fill="url(#leg)"/><rect x="${c+100}" y="108" width="14" height="440" fill="url(#leg)"/><rect x="${c-114}" y="220" width="228" height="14" fill="${OR}"/><rect x="${c-114}" y="231" width="228" height="3" fill="${ORD}"/>`+
+[c-107,c+107].map(x=>`<rect x="${x-20}" y="538" width="40" height="12" rx="3" fill="${INK}"/><circle cx="${x-11}" cy="552" r="5" fill="#2a3a52"/><circle cx="${x+11}" cy="552" r="5" fill="#2a3a52"/>`).join('');
+const truck=(c,base,load,cls,lcls)=>{const x=c-56;return `<g class="${cls}"><ellipse cx="${x+78}" cy="${base+3}" rx="84" ry="5" fill="#000" opacity=".28"/><rect x="${x}" y="${base-28}" width="114" height="7" fill="${INK}"/><rect x="${x+2}" y="${base-21}" width="6" height="8" fill="#ff4d4d"/>`+
+(load?`<g class="${lcls}">${box(x+8,base-54,CW,CH,PICK)}</g>`:`<g class="${lcls}">${box(x+8,base-54,CW,CH,PICK)}</g>`)+
+`<path d="M${x+114} ${base-14}V${base-50}Q${x+114} ${base-58} ${x+122} ${base-58}H${x+140}L${x+154} ${base-40}V${base-14}Z" fill="#e8eef7"/><path d="M${x+129} ${base-53}H${x+139}L${x+149} ${base-41}H${x+129}Z" fill="#3b82e0"/><rect x="${x+114}" y="${base-30}" width="40" height="4" fill="${OR}"/><rect x="${x+150}" y="${base-24}" width="5" height="5" fill="#ffd9a8"/>`+
+[x+16,x+36,x+96,x+122,x+144].map(w=>`<circle cx="${w}" cy="${base-9}" r="9" fill="${INK}"/><circle cx="${w}" cy="${base-9}" r="3.5" fill="#9fb6d6"/>`).join('')+`</g>`};
+let css='';
+CRANES.forEach((K,k)=>{const {c,lane,d}=K;const ds=DECK-CH*3-BOX,dt=lane-54-BOX,cs=v=>((CY-SPR+(SPR-CY)+v)/(SPR-CY)).toFixed(3);
+const L=SPR-CY;const sc=v=>((L+v)/L).toFixed(3);
+o+=back(c);
+o+=`<g class="c${k}"><rect x="${c-36}" y="${CY}" width="2" height="${L}" fill="#dbe7f8"/><rect x="${c+34}" y="${CY}" width="2" height="${L}" fill="#dbe7f8"/></g>`;
+o+=`<g class="h${k}"><rect x="${c-54}" y="${SPR}" width="108" height="7" fill="#ffd400"/><rect x="${c-54}" y="${SPR}" width="8" height="10" fill="${INK}"/><rect x="${c+46}" y="${SPR}" width="8" height="10" fill="${INK}"/><g class="v${k}">${box(c-CW/2,BOX,CW,CH,PICK)}</g></g>`;
+K.trucks=truck(c,lane,0,'t1'+k,'l1'+k)+truck(c,lane,1,'t2'+k,'l2'+k);
+const tY=v=>`transform:translateY(${v}px)`,tS=v=>`transform:scaleY(${sc(v)})`;
+const seq=(fn)=>`0%,6%{${fn(0)}}14%,17%{${fn(ds)}}24%,26%{${fn(0)}}33%,36%{${fn(dt)}}43%,62%{${fn(0)}}69%,72%{${fn(dt)}}79%,81%{${fn(0)}}88%,91%{${fn(ds)}}98%,100%{${fn(0)}}`;
+css+=`@keyframes h${k}{${seq(tY)}}@keyframes c${k}{${seq(tS)}}`;
+const a=(n,tf)=>`animation:${n} ${T}s ${tf} ${d}s infinite`;
+css+=`.h${k}{${a('h'+k,'ease-in-out')}}.c${k}{transform-box:fill-box;transform-origin:50% 0;${a('c'+k,'ease-in-out')}}.v${k}{${a('vis','step-end')}}.s${k}{${a('shp','step-end')}}.t1${k}{${a('t1','linear')}}.l1${k}{${a('ld1','step-end')}}.t2${k}{${a('t2','linear')}}.l2${k}{${a('ld2','step-end')}}`;
+});
+CRANES.forEach(K=>{o+=K.trucks});
+CRANES.forEach(K=>{o+=front(K.c)});
+const ein='animation-timing-function:cubic-bezier(.45,0,.8,.6)',eout='animation-timing-function:cubic-bezier(.2,.5,.35,1)';
+css+=`@keyframes vis{0%{opacity:0}16%{opacity:1}35%{opacity:0}71%{opacity:1}90%{opacity:0}}@keyframes shp{0%{opacity:1}16%{opacity:0}90%{opacity:1}}
+@keyframes t1{0%,4%{transform:translateX(-1500px);${eout}}22%,38%{transform:translateX(0);${ein}}54%,100%{transform:translateX(1500px)}}
+@keyframes ld1{0%{opacity:0}35%{opacity:1}60%{opacity:0}}
+@keyframes t2{0%,44%{transform:translateX(-1500px);${eout}}60%,74%{transform:translateX(0);${ein}}90%,100%{transform:translateX(1500px)}}
+@keyframes ld2{0%{opacity:1}71%{opacity:0}96%{opacity:1}}`;
+if(still)css=`.v0,.v1,.t10,.t11{display:none}`;
+sv.innerHTML=`<style>${css}</style>`+o;
+}
+
+}
+</script>
+</body>
+</html>
